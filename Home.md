@@ -1,12 +1,19 @@
 # Welcome to the syseneg wiki!
 
 
-
-### General process for modification
-When modifying, you run the backend with full log enable. During a scan the full shadow registers are dumped. You then compare these values with a registers values written for a reference scan extracted from the USB snoop. Then you have to understand each delta and modify code so it emits the right value for each register.
+## General process for modification
+When modifying, you run the backend with full log enable. During a scan the full shadow registers are dumped. You then compare these values with registers values written for a reference scan extracted from the USB snoop. Then you have to understand each delta and modify code so it emits the right value for each register.
 
 The `analyze/scripts/relog.awk` helps comparison between extracted data and genesys debug output by converting log messages in the same format than produced by the decoding scripts. So a simple diff will show the 'point on interest', ie differents values that must be investigated.
 
+## Extracting data from logs
+### Pictures
+
+Picture data read from scanner via bulk reads. The writing to motor register (0x0f) 'commits' the settings of the scan and actually starts scanning. So all reads after it are related to the same scan.
+
+The typical pattern is starting motor, polling available data, and once data is available, read it.
+
+Usually the scan ends with bit 0 of register 1 being set to 0.
 
 ## Adding new devices
 ### GL124
