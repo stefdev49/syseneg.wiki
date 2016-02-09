@@ -23,7 +23,14 @@ registerWrite(0x01,0xa2)
 .....
 ```
 
-The `analyze/scripts/log2bin.awk` script parses a decoded logand extracts scan*.bin file containing the raw binary data.
+The `analyze/scripts/log2bin.awk` script parses a decoded log and extracts scan*.bin file containing the raw binary data.
+
+You can trun these files to pnm files by adding a pnm header:
+```
+echo "P5\n31008 48\n65535\n" > out.pnm
+cat scan28.bin >>out.pnm
+```
+The format (P5 or P6), size and bit depth (65535 or 255) will depend on the scvan settings. Getting a good picture of a known pattern is usefull to check to real dpi value of a scan.
 
 
 ## Adding new devices
