@@ -4,7 +4,7 @@
 ## General process for modification
 When modifying, you run the backend with full log enable. During a scan the full shadow registers are dumped. You then compare these values with registers values written for a reference scan extracted from the USB snoop. Then you have to understand each delta and modify code so it emits the right value for each register.
 
-The `analyze/scripts/relog.awk` helps comparison between extracted data and genesys debug output by converting log messages in the same format than produced by the decoding scripts. So a simple diff will show the 'point on interest', ie differents values that must be investigated.
+The `analyze/scripts/relog.awk` helps comparison between extracted data and genesys debug output by converting log messages in the same format than produced by the decoding scripts. So a simple diff will show the 'point on interest', ie different values that must be investigated.
 
 ## Extracting data from logs
 ### Pictures
@@ -30,7 +30,7 @@ You can trun these files to pnm files by adding a pnm header:
 echo "P5\n31008 48\n65535\n" > out.pnm
 cat scan28.bin >>out.pnm
 ```
-The format (P5 or P6), size and bit depth (65535 or 255) will depend on the scvan settings. Getting a good picture of a known pattern is usefull to check to real dpi value of a scan.
+The format (P5 or P6), size and bit depth (65535 or 255) will depend on the scan settings. Getting a good picture of a known pattern is usefull to check to real dpi value of a scan.
 
 
 ## Adding new devices
