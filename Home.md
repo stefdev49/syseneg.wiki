@@ -13,7 +13,18 @@ Picture data read from scanner via bulk reads. The writing to motor register (0x
 
 The typical pattern is starting motor, polling available data, and once data is available, read it.
 
-Usually the scan ends with bit 0 of register 1 being set to 0.
+Usually the scan ends with bit 0 of register 1 being set to 0:
+```
+.....
+bulkRead(?R45?,12624)=0xec 0xec ....
+.....
+registerRead(0x01)=0xa3
+registerWrite(0x01,0xa2)
+.....
+```
+
+The `analyze/scripts/log2bin.awk` script parses a decoded logand extracts scan*.bin file containing the raw binary data.
+
 
 ## Adding new devices
 ### GL124
