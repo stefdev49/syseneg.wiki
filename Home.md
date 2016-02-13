@@ -34,5 +34,9 @@ The format (P5 or P6), size and bit depth (65535 or 255) will depend on the scan
 
 
 ## Adding new devices
+
+### Common
+When adding a new scanner, calibration doesn't work yet as we focus on getting raw scan working first. To make the genesys backend skip the whole calibration process, just add `GENESYS_FLAG_NO_CALIBRATION` to the device flags in genesys_devices.c device entry.
+
 ### GL124
 [GL124 devices](https://github.com/stefdev49/syseneg/wiki/GL124)
