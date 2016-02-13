@@ -36,6 +36,24 @@ The format (P5 or P6), size and bit depth (65535 or 255) will depend on the scan
 ## Adding new devices
 
 ### Common
+#### Configuring build for development
+By default internal genesys backend functions are private. During development if we want to write and compile small tests programs, when needs these functions to be exported. This export is triggered by defining `UNIT_TESTING` in cflags. Another usefull option is to enable full gdb debug symbols with `-ggdb` compiler option.
+A typical configuration of SANE's build for development is:
+```
+CFLAGS="-DUNIT_TESTING -ggdb" ./configure \
+--prefix=/usr \
+--sysconfdir=/etc \
+--libdir=/usr/lib64 \
+--enable-parport-directio \
+--enable-pnm-backend \
+--enable-libusb_1_0 \
+--enable-pthread \
+--enable-locking \
+--with-group=scanner \
+--without-snmp
+```
+
+#### Skipping calibration
 When adding a new scanner, calibration doesn't work yet as we focus on getting raw scan working first. To make the genesys backend skip the whole calibration process, just add `GENESYS_FLAG_NO_CALIBRATION` to the device flags in genesys_devices.c device entry.
 
 ### GL124
