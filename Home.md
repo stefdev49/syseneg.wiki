@@ -6,7 +6,7 @@ You can generate the internal documentation of the backend by running the `doxyg
 ```
 stefdev@Staros:~/git/sane-backends/doc$ doxygen  doxygen-genesys.conf
 ```
-Then you'll have an `html` subdir which contains everything that has been documented in the genesys backend sources.
+Then you'll have an `genesys-html` subdir which contains everything that has been documented in the genesys backend sources.
 
  
 ## General process for modification
