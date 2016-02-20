@@ -33,7 +33,7 @@ registerWrite(0x01,0xa2)
 
 The `analyze/scripts/log2bin.awk` script parses a decoded log and extracts scan*.bin file containing the raw binary data.
 
-You can trun these files to pnm files by adding a pnm header:
+You can create pnm files by adding a pnm header to the binary data:
 ```
 echo "P5\n31008 48\n65535\n" > out.pnm
 cat scan28.bin >>out.pnm
