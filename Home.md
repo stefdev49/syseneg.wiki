@@ -8,7 +8,6 @@ stefdev@Staros:~/git/sane-backends/doc$ doxygen  doxygen-genesys.conf
 ```
 Then you'll have an `genesys-html` subdir which contains everything that has been documented in the genesys backend sources.
 
-[Genesys doxygen]<https://github.com/stefdev49/syseneg/wiki/genesys-html/index.html>
 
 ## General process for modification
 When modifying, you run the backend with full log enable. During a scan the full shadow registers are dumped. You then compare these values with registers values written for a reference scan extracted from the USB snoop. Then you have to understand each delta and modify code so it emits the right value for each register.
